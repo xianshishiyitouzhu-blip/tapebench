@@ -1,0 +1,28 @@
+{
+  "name": "tapebench",
+  "version": "1.0.0",
+  "description": "TapeBench — TapeOut X Layer Circuit Studio, TAP-02 On-Chain Parity Certifier, Gate Optimizer & DeWEB Inspector",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/tap02.test.mjs test/compiler.test.mjs test/api.test.mjs test/xlayer-live.test.mjs",
+    "test:unit": "node --test test/tap02.test.mjs test/compiler.test.mjs test/api.test.mjs",
+    "test:live": "node --test test/xlayer-live.test.mjs",
+    "certify:xlayer": "node scripts/certify-xlayer-tap02.mjs"
+  },
+  "keywords": [
+    "xlayer",
+    "tapeout",
+    "deweb",
+    "tap-02",
+    "tapekit",
+    "circuits",
+    "nand",
+    "okx",
+    "evm"
+  ]
+}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TapeBench — X Layer TapeOut Circuit Studio &amp; DeWEB Verifier</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28">
+          <rect x="2" y="2" width="28" height="28" rx="6" fill="#0d1b2a" stroke="#38bdf8" stroke-width="2" />
+          <path d="M8 10h6a6 6 0 0 1 0 12H8V10z" fill="none" stroke="#38bdf8" stroke-width="2" />
+          <circle cx="22.5" cy="16" r="2.2" fill="#22d3ee" />
+          <line x1="2" y1="13" x2="8" y2="13" stroke="#38bdf8" stroke-width="1.8" />
+          <line x1="2" y1="19" x2="8" y2="19" stroke="#38bdf8" stroke-width="1.8" />
+          <line x1="24.7" y1="16" x2="30" y2="16" stroke="#22d3ee" stroke-width="1.8" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">TapeBench <span class="badge-tag">X Layer · TAP-02</span></div>
+        <div class="brand-sub">On-Chain Silicon Studio · Parity Certifier · Gate Optimizer · DeWEB Verifier</div>
+      </div>
+    </div>
+
+    <div class="status-pills" id="networkPills">
+      <span class="pill pill-muted" id="pillChain">Chain 196 · Connecting…</span>
+      <span class="pill pill-muted" id="pillBlock">Block —</span>
+      <span class="pill pill-muted" id="pillCpus">CPUs —</span>
+      <span class="pill pill-muted" id="pillSeal">Seals —</span>
+      <span class="pill pill-muted" id="pillRpc">RPC —</span>
+    </div>
+  </header>
+
+  <nav class="tabbar" role="tablist">
+    <button class="tab active" data-tab="explorer" role="tab">1. Circuit Explorer</button>
+    <button class="tab" data-tab="certifier" role="tab">2. TAP-02 Parity Certifier</button>
+    <button class="tab" data-tab="compiler" role="tab">3. TapeHDL Compiler &amp; Optimizer</button>
+    <button class="tab" data-tab="deweb" role="tab">4. DeWEB (*.2.*.tape) &amp; Seals</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: CIRCUIT EXPLORER -->
+    <section class="panel active" id="tab-explorer">
+      <div class="card toolbar">
+        <div class="field-group">
+          <label for="cpuSelect">Featured X Layer Processor</label>
+          <select id="cpuSelect"></select>
+        </div>
+        <div class="field-group small">
+          <label for="cpuInput">CPU # or 0x Addr</label>
+          <input id="cpuInput" type="text" value="1" placeholder="e.g. 1 or 486" />
+        </div>
+        <div class="field-group tiny">
+          <label for="circuitIdInput">Circuit #ID</label>
+          <input id="circuitIdInput" type="number" min="1" value="1" />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnLoadCircuit">Load Live Circuit</button>
+          <button class="btn btn-secondary" id="btnQuickCert">Certify Parity →</button>
+        </div>
+      </div>
+
+      <div class="quick-chips">
+        <span class="chip-label">Live Mainnet Presets:</span>
+        <button class="chip" data-cpu="0" data-id="1">OnlyTestXLayer #1 (4g · DeWEB)</button>
+        <button class="chip" data-cpu="1" data-id="1">My4004 #1 (REF + LATCH)</button>
+        <button class="chip" data-cpu="2" data-id="1">Xehemoth #1 (1.2.2.tape)</button>
+        <button class="chip" data-cpu="486" data-id="1">Payguard #1 (16-in · 38g)</button>
+        <button class="chip" data-cpu="489" data-id="1">LawChip #1 (53-in · 2,017g)</button>
+        <button class="chip" data-cpu="491" data-id="1">DECAP #1 (18-in · 196g)</button>
+        <button class="chip" data-cpu="491" data-id="6">DECAP #6 (66-in · 498g)</button>
+      </div>
+
+      <div class="status-banner hidden" id="explorerStatus"></div>
+
+      <div class="kpi-grid" id="circuitKpis"></div>
+
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>Interactive Logic Gate Schematic</h3>
+            <span class="muted" id="schematicMeta">Load a circuit to render SVG netlist</span>
+          </div>
+          <div class="legend">
+            <span class="dot dot-in"></span>Input
+            <span class="dot dot-nand"></span>NAND
+            <span class="dot dot-latch"></span>LATCH (State)
+            <span class="dot dot-ref"></span>REF Sub-Circuit
+            <span class="dot dot-out"></span>Output
+            <span class="dot dot-hi"></span>Signal = 1
+          </div>
+          <div class="svg-viewport" id="explorerSvgWrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Interactive Simulator &amp; Clock Stepper</h3>
+            <span class="muted" id="simModeTag">TAP-02 §4</span>
+          </div>
+          <div id="pinControls" class="pin-controls"></div>
+          <div class="btn-row wrap">
+            <button class="btn btn-primary" id="btnSimLocal">Simulate Beat</button>
+            <button class="btn btn-accent" id="btnSimChain">Verify vs X Layer RPC</button>
+            <button class="btn btn-secondary" id="btnStepClock">Clock Step →</button>
+            <button class="btn btn-ghost" id="btnResetPins">Reset 0</button>
+          </div>
+          <div id="simResultBox" class="result-box muted">Click "Simulate Beat" to evaluate signals.</div>
+          <h4 class="subhead">Beat Waveform Log</h4>
+          <div class="table-wrap compact">
+            <table class="data-table" id="beatLogTable">
+              <thead>
+                <tr><th>#</th><th>Inputs</th><th>State</th><th>Outputs</th><th>Next State</th><th>Chain</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="circuitDetailsCard">
+        <div class="card-head">
+          <h3>On-Chain Metadata, REF Closure &amp; Raw Netlist</h3>
+          <button class="btn btn-ghost btn-sm" id="btnCopyRawNetlist">Copy Hex</button>
+        </div>
+        <div id="circuitMetaDetails" class="meta-grid"></div>
+        <div id="refClosureBox"></div>
+        <pre class="code-box" id="rawNetlistBox">—</pre>
+      </div>
+    </section>
+
+    <!-- TAB 2: TAP-02 PARITY CERTIFIER -->
+    <section class="panel" id="tab-certifier">
+      <div class="card intro-card">
+        <h3>X Layer Mainnet TAP-02 Bit-for-Bit Parity Certifier</h3>
+        <p>
+          <strong>TAP-02 §Deployments</strong> notes that X Layer (chainId <code>196</code>) was not yet verified against the reference evaluator.
+          TapeBench performs live read-only <code>eth_call</code> differential verification comparing X Layer's deployed <code>NetlistVM</code>
+          (<code>eval</code> / <code>step</code>) bit-for-bit against our conforming local TAP-02 VM, including recursive <code>REF</code> closure,
+          canonical netlist round-trip encoding, and <code>LATCH</code> revert checks.
+        </p>
+      </div>
+
+      <div class="card toolbar">
+        <div class="field-group small">
+          <label for="certCpu">CPU # or 0x Addr</label>
+          <input id="certCpu" type="text" value="486" />
+        </div>
+        <div class="field-group tiny">
+          <label for="certId">Circuit #ID</label>
+          <input id="certId" type="number" min="1" value="1" />
+        </div>
+        <div class="field-group tiny">
+          <label for="certVectors">Vectors (1–24)</label>
+          <input id="certVectors" type="number" min="1" max="24" value="8" />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnRunCert">Run Live Parity Certification</button>
+          <button class="btn btn-secondary" id="btnDownloadCert" disabled>Download JSON Certificate</button>
+        </div>
+      </div>
+
+      <div class="status-banner hidden" id="certStatus"></div>
+      <div class="kpi-grid" id="certKpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Differential Vector Proof Table (<code>step()</code> &amp; <code>eval()</code>)</h3>
+          <span class="mono muted" id="certDigestLabel"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="certTable">
+            <thead>
+              <tr>
+                <th>Vec</th>
+                <th>State (hex)</th>
+                <th>Inputs (hex)</th>
+                <th>Local Outputs</th>
+                <th>X Layer Outputs</th>
+                <th>Local NewState</th>
+                <th>X Layer NewState</th>
+                <th>Parity</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TAPEHDL COMPILER & GATE OPTIMIZER -->
+    <section class="panel" id="tab-compiler">
+      <div class="card intro-card">
+        <h3>TapeHDL → TAP-02 NAND/LATCH Compiler &amp; PoD Gate Optimizer</h3>
+        <p>
+          Write readable combinational or sequential (<code>LATCH</code>) circuits. TapeBench compiles directly to TAP-02 binary netlists,
+          runs constant folding, double-NOT cancellation, optimal 4-NAND XOR/MUX synthesis, structural CSE, and dead-gate elimination
+          (saving Transistor burns &amp; EVM gas), exhaustively proves bit-for-bit equivalence, and exports ready-to-broadcast
+          <code>tapeout(bytes,uint32,uint32)</code> calldata.
+        </p>
+      </div>
+
+      <div class="quick-chips" id="templateChips">
+        <span class="chip-label">Templates:</span>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>TapeHDL Source Editor</h3>
+            <span class="muted">Ops: <code>~ &amp; | ^ ~&amp; ~| == -&gt; ?:</code></span>
+          </div>
+          <textarea id="hdlEditor" class="code-editor" spellcheck="false"></textarea>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnCompile">Compile, Optimize &amp; Prove</button>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="chkOptimize" checked /> Enable Gate Optimizer
+            </label>
+          </div>
+          <div class="status-banner hidden" id="compileStatus"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Compiled SVG Schematic</h3>
+            <span class="muted" id="compiledSchemMeta">—</span>
+          </div>
+          <div class="svg-viewport" id="compiledSvgWrap"></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="compileKpis"></div>
+
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>Ready-to-Broadcast <code>tapeout()</code> Calldata</h3>
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-sm" id="btnCopyCompiledNl">Copy Netlist</button>
+              <button class="btn btn-ghost btn-sm" id="btnCopyCalldata">Copy Calldata</button>
+            </div>
+          </div>
+          <div class="field-label">TAP-02 Binary Netlist Hex</div>
+          <pre class="code-box small" id="compiledNetlistBox">—</pre>
+          <div class="field-label"><code>tapeout(bytes,uint32,uint32)</code> [selector <code>0x7bd3ac1d</code>]</div>
+          <pre class="code-box small" id="compiledCalldataBox">—</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Exhaustive Equivalence Proof &amp; Truth Table Sample</h3>
+            <span class="muted" id="proofSummaryLabel">—</span>
+          </div>
+          <div class="table-wrap compact">
+            <table class="data-table" id="truthTable">
+              <thead><tr><th>Inputs</th><th>State</th><th>Outputs</th><th>Next State</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DEWEB INSPECTOR & SEAL AUDIT -->
+    <section class="panel" id="tab-deweb">
+      <div class="card toolbar">
+        <div class="field-group">
+          <label for="dewebTarget">X Layer DeWEB Name (<code>&lt;id&gt;.2.&lt;cpu&gt;.tape</code>) or 0x Container</label>
+          <input id="dewebTarget" type="text" value="1.2.2.tape" placeholder="e.g. 1.2.2.tape or 0x..." />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnInspectDeweb">Inspect &amp; Verify SHA-256</button>
+        </div>
+      </div>
+
+      <div class="quick-chips">
+        <span class="chip-label">Live X Layer DeWEB Sites:</span>
+        <button class="chip deweb-chip" data-target="1.2.2.tape">1.2.2.tape (Xehemoth #1 · 2 files)</button>
+        <button class="chip deweb-chip" data-target="1.2.0.tape">1.2.0.tape (OnlyTestXLayer #1)</button>
+        <button class="chip deweb-chip" data-target="2.2.0.tape">2.2.0.tape (OnlyTestXLayer #2)</button>
+      </div>
+
+      <div class="status-banner hidden" id="dewebStatus"></div>
+      <div class="kpi-grid" id="dewebKpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Byte-by-Byte SHA-256 File Verification &amp; On-Chain Purity</h3>
+          <span class="muted" id="dewebContainerLabel"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="dewebFilesTable">
+            <thead>
+              <tr>
+                <th>Path</th>
+                <th>Size</th>
+                <th>Content-Type</th>
+                <th>Chunks</th>
+                <th>SHA-256 Digest (On-Chain == Local)</th>
+                <th>Purity</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card hidden" id="dewebPreviewCard">
+        <div class="card-head">
+          <h3>Sandboxed DeWEB Preview — <span id="dewebPreviewPath" class="mono"></span></h3>
+          <span class="pill pill-ok">CSP Isolated · Verified SHA-256</span>
+        </div>
+        <iframe id="dewebFrame" class="deweb-iframe" sandbox="allow-scripts"></iframe>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>X Layer Mainnet ERC-1967 Proxy Seal &amp; Multi-Operator Consensus Audit</h3>
+          <button class="btn btn-secondary btn-sm" id="btnRefreshSeal">Re-Verify Live</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="sealTable">
+            <thead>
+              <tr><th>Contract</th><th>Proxy / Beacon Address</th><th>Live Implementation</th><th>Status</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="operatorBox" class="operator-row"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>TapeBench · Built for <strong>X Layer TapeOut Accelerate</strong> · MIT License</span>
+    <span>100% Read-Only Live X Layer Mainnet (chainId 196) · Zero External Assets</span>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

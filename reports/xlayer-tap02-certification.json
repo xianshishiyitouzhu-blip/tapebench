@@ -1,0 +1,1423 @@
+{
+  "schema": "tapebench-xlayer-suite-report/1",
+  "generatedAt": "2026-12-06T13:38:09.695Z",
+  "seal": {
+    "network": "X Layer Mainnet",
+    "chainId": 196,
+    "area": 2,
+    "blockNumber": 77795250,
+    "cpuCount": 493,
+    "allSealsVerified": true,
+    "dualOperatorConsensus": true,
+    "operators": [
+      {
+        "operator": "okx",
+        "url": "https://rpc.xlayer.tech",
+        "ok": true,
+        "blockNumber": 77795250,
+        "cpuCount": 493
+      },
+      {
+        "operator": "drpc",
+        "url": "https://xlayer.drpc.org",
+        "ok": true,
+        "blockNumber": 77795249,
+        "cpuCount": 493
+      }
+    ],
+    "contracts": {
+      "factory": "0x1f09daefa827f02cbb40967cc91b259763760761",
+      "circuitBeacon": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "circuitImpl": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "transistorBeacon": "0x1059ad62cabb6a6925bb65aa617300556c60a51b",
+      "transistorImpl": "0x265bf10fab9ddec0ee0a649c6b9db845f1b9a06b",
+      "opener": "0x536add8f30f03b69f6fbf29d425a816a0dc50106",
+      "siteRegistry": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+      "domainBinding": "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9"
+    },
+    "sealChecks": [
+      {
+        "name": "ProcessorFactory (ERC-1967)",
+        "proxy": "0x1f09daefa827f02cbb40967cc91b259763760761",
+        "liveImpl": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+        "expected": [
+          "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+          "0xb41c1e7602eb5734be2430b72178ccb814a5293d"
+        ],
+        "verified": true
+      },
+      {
+        "name": "CircuitBeacon",
+        "proxy": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+        "liveImpl": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+        "expected": [
+          "0x977f217887e085d298cb3819cdad5a0ee35f29b2"
+        ],
+        "verified": true
+      },
+      {
+        "name": "TransistorBeacon",
+        "proxy": "0x1059ad62cabb6a6925bb65aa617300556c60a51b",
+        "liveImpl": "0x265bf10fab9ddec0ee0a649c6b9db845f1b9a06b",
+        "expected": [
+          "0x265bf10fab9ddec0ee0a649c6b9db845f1b9a06b"
+        ],
+        "verified": true
+      },
+      {
+        "name": "SiteRegistry DeWEB (ERC-1967)",
+        "proxy": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+        "liveImpl": "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f",
+        "expected": [
+          "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f"
+        ],
+        "verified": true
+      },
+      {
+        "name": "DomainBinding (ERC-1967)",
+        "proxy": "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9",
+        "liveImpl": "0x5ebf29b80789e548907c707530c3c7607c4347df",
+        "expected": [
+          "0x5ebf29b80789e548907c707530c3c7607c4347df"
+        ],
+        "verified": true
+      }
+    ],
+    "checkedAt": "2026-12-06T13:37:47.620Z"
+  },
+  "summary": {
+    "circuitsCertified": 8,
+    "circuitsPassed": 8,
+    "totalStepVectors": 64,
+    "totalStepPassed": 64,
+    "totalEvalVectors": 28,
+    "totalEvalPassed": 28,
+    "dewebVerified": true
+  },
+  "certificates": [
+    {
+      "note": "OnlyTestXLayer #1 (combinational + DeWEB site)",
+      "schema": "tapebench-xlayer-parity-cert/1",
+      "spec": "TAP-02",
+      "network": "X Layer Mainnet",
+      "chainId": 196,
+      "blockNumber": 77795251,
+      "circuitBeacon": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "circuitImplementation": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "cpuAddress": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+      "cpuName": "OnlyTestXLayer",
+      "circuitId": "1",
+      "netlistSha256": "0xd3f8f3a8316a49023a82436e92607f77a51e7f1b96b614b3d71417372f3f6a9f",
+      "roundTripExact": true,
+      "metadataMatch": {
+        "nStateMatches": true,
+        "gateCountMatches": true
+      },
+      "analysis": {
+        "nIn": 2,
+        "nOut": 1,
+        "nState": 0,
+        "nGates": 4,
+        "nSignals": 8,
+        "topNands": 4,
+        "topLatches": 0,
+        "topRefs": 0,
+        "transistorBurn": 4,
+        "netlistBytes": 28,
+        "sstore2Chunks": 1,
+        "combinationalDepth": 3,
+        "isSequential": false,
+        "refDependencies": [],
+        "gasEstimate": {
+          "estEvalGas": 33268,
+          "estTapeoutGas": 106740,
+          "fitsSingleTx": true,
+          "blockUtilizationPct": 0.11
+        }
+      },
+      "vectorsTested": 8,
+      "stepMatches": 8,
+      "evalTested": 4,
+      "evalMatches": 4,
+      "latchEvalRevertVerified": null,
+      "passed": true,
+      "certifiedAt": "2026-12-06T13:37:50.271Z",
+      "certificateDigest": "0xcc989f8986409405f986f0689b81297cc20c38d35c3c79c31dd7d48e8c5410bf",
+      "stepResults": [
+        {
+          "vectorIndex": 0,
+          "stateHex": "0x",
+          "inputHex": "0x00",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "stateHex": "0x",
+          "inputHex": "0x03",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "stateHex": "0x",
+          "inputHex": "0x02",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "stateHex": "0x",
+          "inputHex": "0x01",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 4,
+          "stateHex": "0x",
+          "inputHex": "0x00",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 5,
+          "stateHex": "0x",
+          "inputHex": "0x01",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 6,
+          "stateHex": "0x",
+          "inputHex": "0x03",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 7,
+          "stateHex": "0x",
+          "inputHex": "0x03",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        }
+      ],
+      "evalResults": [
+        {
+          "vectorIndex": 0,
+          "inputHex": "0x00",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "inputHex": "0x03",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "inputHex": "0x02",
+          "localEvalHex": "0x01",
+          "chainEvalHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "inputHex": "0x01",
+          "localEvalHex": "0x01",
+          "chainEvalHex": "0x01",
+          "match": true
+        }
+      ]
+    },
+    {
+      "note": "My4004 #1 (REF + 2-bit LATCH sequential circuit)",
+      "schema": "tapebench-xlayer-parity-cert/1",
+      "spec": "TAP-02",
+      "network": "X Layer Mainnet",
+      "chainId": 196,
+      "blockNumber": 77795254,
+      "circuitBeacon": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "circuitImplementation": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "cpuAddress": "0x0565ea48ca41ae559d8d491dbb0a9ec945db551b",
+      "cpuName": "My4004",
+      "circuitId": "1",
+      "netlistSha256": "0x0d6225ff61bc8e990c757c9152a136ab580b5630c39317f81b9e05edce8070ad",
+      "roundTripExact": true,
+      "metadataMatch": {
+        "nStateMatches": true,
+        "gateCountMatches": true
+      },
+      "analysis": {
+        "nIn": 0,
+        "nOut": 1,
+        "nState": 2,
+        "nGates": 10,
+        "nSignals": 3,
+        "topNands": 0,
+        "topLatches": 0,
+        "topRefs": 1,
+        "transistorBurn": 0,
+        "netlistBytes": 31,
+        "sstore2Chunks": 1,
+        "combinationalDepth": 1,
+        "isSequential": true,
+        "refDependencies": [
+          {
+            "cpu": "0xf044d395c91e77459e6b2155015e14f0dd9b349f",
+            "cid": "102",
+            "nIn": 0,
+            "nOut": 1,
+            "nState": 2,
+            "nGates": 10
+          }
+        ],
+        "gasEstimate": {
+          "estEvalGas": 52810,
+          "estTapeoutGas": 107355,
+          "fitsSingleTx": true,
+          "blockUtilizationPct": 0.18
+        }
+      },
+      "vectorsTested": 8,
+      "stepMatches": 8,
+      "evalTested": 0,
+      "evalMatches": 0,
+      "latchEvalRevertVerified": true,
+      "passed": true,
+      "certifiedAt": "2026-12-06T13:37:52.327Z",
+      "certificateDigest": "0x8fd5aa72f3583487d8091d161e6c77c940d16df7e13ce64e15a6d1690e9bf584",
+      "stepResults": [
+        {
+          "vectorIndex": 0,
+          "stateHex": "0x00",
+          "inputHex": "0x",
+          "localNewStateHex": "0x01",
+          "chainNewStateHex": "0x01",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "stateHex": "0x03",
+          "inputHex": "0x",
+          "localNewStateHex": "0x00",
+          "chainNewStateHex": "0x00",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "stateHex": "0x01",
+          "inputHex": "0x",
+          "localNewStateHex": "0x02",
+          "chainNewStateHex": "0x02",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "stateHex": "0x02",
+          "inputHex": "0x",
+          "localNewStateHex": "0x00",
+          "chainNewStateHex": "0x00",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 4,
+          "stateHex": "0x00",
+          "inputHex": "0x",
+          "localNewStateHex": "0x01",
+          "chainNewStateHex": "0x01",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 5,
+          "stateHex": "0x00",
+          "inputHex": "0x",
+          "localNewStateHex": "0x01",
+          "chainNewStateHex": "0x01",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 6,
+          "stateHex": "0x02",
+          "inputHex": "0x",
+          "localNewStateHex": "0x00",
+          "chainNewStateHex": "0x00",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 7,
+          "stateHex": "0x00",
+          "inputHex": "0x",
+          "localNewStateHex": "0x01",
+          "chainNewStateHex": "0x01",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        }
+      ],
+      "evalResults": []
+    },
+    {
+      "note": "Xehemoth #1 (combinational + live 1.2.2.tape DeWEB site)",
+      "schema": "tapebench-xlayer-parity-cert/1",
+      "spec": "TAP-02",
+      "network": "X Layer Mainnet",
+      "chainId": 196,
+      "blockNumber": 77795256,
+      "circuitBeacon": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "circuitImplementation": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "cpuAddress": "0xe0ef4fffd869cbd24b2f83e6d2d83109937e05ff",
+      "cpuName": "Xehemoth",
+      "circuitId": "1",
+      "netlistSha256": "0x91c81eb018919169c97a8b7e10f4ab9bb2792960f53c0f4de3e3d2681939fd8e",
+      "roundTripExact": true,
+      "metadataMatch": {
+        "nStateMatches": true,
+        "gateCountMatches": true
+      },
+      "analysis": {
+        "nIn": 2,
+        "nOut": 1,
+        "nState": 0,
+        "nGates": 3,
+        "nSignals": 7,
+        "topNands": 3,
+        "topLatches": 0,
+        "topRefs": 0,
+        "transistorBurn": 3,
+        "netlistBytes": 21,
+        "sstore2Chunks": 1,
+        "combinationalDepth": 3,
+        "isSequential": false,
+        "refDependencies": [],
+        "gasEstimate": {
+          "estEvalGas": 30951,
+          "estTapeoutGas": 105305,
+          "fitsSingleTx": true,
+          "blockUtilizationPct": 0.1
+        }
+      },
+      "vectorsTested": 8,
+      "stepMatches": 8,
+      "evalTested": 4,
+      "evalMatches": 4,
+      "latchEvalRevertVerified": null,
+      "passed": true,
+      "certifiedAt": "2026-12-06T13:37:54.827Z",
+      "certificateDigest": "0x61dab5a8087a23f51cd8ccb091acea6071862606b49a4ef91ed5529285c66e82",
+      "stepResults": [
+        {
+          "vectorIndex": 0,
+          "stateHex": "0x",
+          "inputHex": "0x00",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "stateHex": "0x",
+          "inputHex": "0x03",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "stateHex": "0x",
+          "inputHex": "0x02",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "stateHex": "0x",
+          "inputHex": "0x03",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 4,
+          "stateHex": "0x",
+          "inputHex": "0x02",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 5,
+          "stateHex": "0x",
+          "inputHex": "0x02",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 6,
+          "stateHex": "0x",
+          "inputHex": "0x01",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 7,
+          "stateHex": "0x",
+          "inputHex": "0x01",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        }
+      ],
+      "evalResults": [
+        {
+          "vectorIndex": 0,
+          "inputHex": "0x00",
+          "localEvalHex": "0x01",
+          "chainEvalHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "inputHex": "0x03",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "inputHex": "0x02",
+          "localEvalHex": "0x01",
+          "chainEvalHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "inputHex": "0x03",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        }
+      ]
+    },
+    {
+      "note": "Payguard Circuits #1 (16-input DeFi policy circuit)",
+      "schema": "tapebench-xlayer-parity-cert/1",
+      "spec": "TAP-02",
+      "network": "X Layer Mainnet",
+      "chainId": 196,
+      "blockNumber": 77795258,
+      "circuitBeacon": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "circuitImplementation": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "cpuAddress": "0xdf4c2852925495ae4ce86e30e3634b0107a20bba",
+      "cpuName": "Payguard Circuits",
+      "circuitId": "1",
+      "netlistSha256": "0x1d69ad4d47276d55c4d23c233de750840062eed0568b03ad5d626cc92e76f993",
+      "roundTripExact": true,
+      "metadataMatch": {
+        "nStateMatches": true,
+        "gateCountMatches": true
+      },
+      "analysis": {
+        "nIn": 16,
+        "nOut": 1,
+        "nState": 0,
+        "nGates": 38,
+        "nSignals": 56,
+        "topNands": 38,
+        "topLatches": 0,
+        "topRefs": 0,
+        "transistorBurn": 38,
+        "netlistBytes": 266,
+        "sstore2Chunks": 1,
+        "combinationalDepth": 29,
+        "isSequential": false,
+        "refDependencies": [],
+        "gasEstimate": {
+          "estEvalGas": 112046,
+          "estTapeoutGas": 155530,
+          "fitsSingleTx": true,
+          "blockUtilizationPct": 0.37
+        }
+      },
+      "vectorsTested": 8,
+      "stepMatches": 8,
+      "evalTested": 4,
+      "evalMatches": 4,
+      "latchEvalRevertVerified": null,
+      "passed": true,
+      "certifiedAt": "2026-12-06T13:37:57.262Z",
+      "certificateDigest": "0xf9243a0017c889135a7afca57305550b20514c92df4e356becdadb381f025e8d",
+      "stepResults": [
+        {
+          "vectorIndex": 0,
+          "stateHex": "0x",
+          "inputHex": "0x0000",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x01",
+          "chainOutputsHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "stateHex": "0x",
+          "inputHex": "0xffff",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "stateHex": "0x",
+          "inputHex": "0xaaaa",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "stateHex": "0x",
+          "inputHex": "0xf913",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 4,
+          "stateHex": "0x",
+          "inputHex": "0xd9ee",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 5,
+          "stateHex": "0x",
+          "inputHex": "0xca67",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 6,
+          "stateHex": "0x",
+          "inputHex": "0x8eaf",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 7,
+          "stateHex": "0x",
+          "inputHex": "0x6c7e",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        }
+      ],
+      "evalResults": [
+        {
+          "vectorIndex": 0,
+          "inputHex": "0x0000",
+          "localEvalHex": "0x01",
+          "chainEvalHex": "0x01",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "inputHex": "0xffff",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "inputHex": "0xaaaa",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "inputHex": "0xf913",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        }
+      ]
+    },
+    {
+      "note": "Payguard Circuits #4 (8-input policy circuit)",
+      "schema": "tapebench-xlayer-parity-cert/1",
+      "spec": "TAP-02",
+      "network": "X Layer Mainnet",
+      "chainId": 196,
+      "blockNumber": 77795261,
+      "circuitBeacon": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "circuitImplementation": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "cpuAddress": "0xdf4c2852925495ae4ce86e30e3634b0107a20bba",
+      "cpuName": "Payguard Circuits",
+      "circuitId": "4",
+      "netlistSha256": "0xeede48bc9a1f4b9e77a90d1e3184c7a4a2254b5ed56c890b3f32e664c6ee8eab",
+      "roundTripExact": true,
+      "metadataMatch": {
+        "nStateMatches": true,
+        "gateCountMatches": true
+      },
+      "analysis": {
+        "nIn": 8,
+        "nOut": 1,
+        "nState": 0,
+        "nGates": 49,
+        "nSignals": 59,
+        "topNands": 49,
+        "topLatches": 0,
+        "topRefs": 0,
+        "transistorBurn": 49,
+        "netlistBytes": 343,
+        "sstore2Chunks": 1,
+        "combinationalDepth": 15,
+        "isSequential": false,
+        "refDependencies": [],
+        "gasEstimate": {
+          "estEvalGas": 137533,
+          "estTapeoutGas": 171315,
+          "fitsSingleTx": true,
+          "blockUtilizationPct": 0.46
+        }
+      },
+      "vectorsTested": 8,
+      "stepMatches": 8,
+      "evalTested": 4,
+      "evalMatches": 4,
+      "latchEvalRevertVerified": null,
+      "passed": true,
+      "certifiedAt": "2026-12-06T13:37:59.707Z",
+      "certificateDigest": "0x9e048dbe051293fdfad01142e4563b97a74cc4f2b65c4ef341f7a8764e894e56",
+      "stepResults": [
+        {
+          "vectorIndex": 0,
+          "stateHex": "0x",
+          "inputHex": "0x00",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "stateHex": "0x",
+          "inputHex": "0xff",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "stateHex": "0x",
+          "inputHex": "0xaa",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "stateHex": "0x",
+          "inputHex": "0x91",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 4,
+          "stateHex": "0x",
+          "inputHex": "0x8f",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 5,
+          "stateHex": "0x",
+          "inputHex": "0x54",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 6,
+          "stateHex": "0x",
+          "inputHex": "0xc2",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 7,
+          "stateHex": "0x",
+          "inputHex": "0xf4",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x00",
+          "chainOutputsHex": "0x00",
+          "match": true
+        }
+      ],
+      "evalResults": [
+        {
+          "vectorIndex": 0,
+          "inputHex": "0x00",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "inputHex": "0xff",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "inputHex": "0xaa",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "inputHex": "0x91",
+          "localEvalHex": "0x00",
+          "chainEvalHex": "0x00",
+          "match": true
+        }
+      ]
+    },
+    {
+      "note": "LawChip #1 (53-input, 2,017-gate large circuit)",
+      "schema": "tapebench-xlayer-parity-cert/1",
+      "spec": "TAP-02",
+      "network": "X Layer Mainnet",
+      "chainId": 196,
+      "blockNumber": 77795263,
+      "circuitBeacon": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "circuitImplementation": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "cpuAddress": "0xc29d42b1fc443491ab4f8c7006c8552ac767b2a8",
+      "cpuName": "LawChip",
+      "circuitId": "1",
+      "netlistSha256": "0xe942cec186eb6775e35f51318cd842e30db9da1ed24ea23ce572c2a1414de203",
+      "roundTripExact": true,
+      "metadataMatch": {
+        "nStateMatches": true,
+        "gateCountMatches": true
+      },
+      "analysis": {
+        "nIn": 53,
+        "nOut": 5,
+        "nState": 0,
+        "nGates": 2017,
+        "nSignals": 2072,
+        "topNands": 2017,
+        "topLatches": 0,
+        "topRefs": 0,
+        "transistorBurn": 2017,
+        "netlistBytes": 14119,
+        "sstore2Chunks": 1,
+        "combinationalDepth": 60,
+        "isSequential": false,
+        "refDependencies": [],
+        "gasEstimate": {
+          "estEvalGas": 4697389,
+          "estTapeoutGas": 2995395,
+          "fitsSingleTx": true,
+          "blockUtilizationPct": 15.66
+        }
+      },
+      "vectorsTested": 8,
+      "stepMatches": 8,
+      "evalTested": 4,
+      "evalMatches": 4,
+      "latchEvalRevertVerified": null,
+      "passed": true,
+      "certifiedAt": "2026-12-06T13:38:02.647Z",
+      "certificateDigest": "0x076b0f58647b71e60878f5892b6880720f0cd29cb1497132393ff9bf0d25de90",
+      "stepResults": [
+        {
+          "vectorIndex": 0,
+          "stateHex": "0x",
+          "inputHex": "0x00000000000000",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x02",
+          "chainOutputsHex": "0x02",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "stateHex": "0x",
+          "inputHex": "0xffffffffffff1f",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x16",
+          "chainOutputsHex": "0x16",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "stateHex": "0x",
+          "inputHex": "0xaaaaaaaaaaaa0a",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x16",
+          "chainOutputsHex": "0x16",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "stateHex": "0x",
+          "inputHex": "0xf38096e520ca0b",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x1a",
+          "chainOutputsHex": "0x1a",
+          "match": true
+        },
+        {
+          "vectorIndex": 4,
+          "stateHex": "0x",
+          "inputHex": "0xd020fcd0f27b13",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x16",
+          "chainOutputsHex": "0x16",
+          "match": true
+        },
+        {
+          "vectorIndex": 5,
+          "stateHex": "0x",
+          "inputHex": "0x61c8cf225e270e",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x16",
+          "chainOutputsHex": "0x16",
+          "match": true
+        },
+        {
+          "vectorIndex": 6,
+          "stateHex": "0x",
+          "inputHex": "0xf5e7e7f5cc2c0e",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x14",
+          "chainOutputsHex": "0x14",
+          "match": true
+        },
+        {
+          "vectorIndex": 7,
+          "stateHex": "0x",
+          "inputHex": "0x5a82cc6234ac01",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x02",
+          "chainOutputsHex": "0x02",
+          "match": true
+        }
+      ],
+      "evalResults": [
+        {
+          "vectorIndex": 0,
+          "inputHex": "0x00000000000000",
+          "localEvalHex": "0x02",
+          "chainEvalHex": "0x02",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "inputHex": "0xffffffffffff1f",
+          "localEvalHex": "0x16",
+          "chainEvalHex": "0x16",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "inputHex": "0xaaaaaaaaaaaa0a",
+          "localEvalHex": "0x16",
+          "chainEvalHex": "0x16",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "inputHex": "0xf38096e520ca0b",
+          "localEvalHex": "0x1a",
+          "chainEvalHex": "0x1a",
+          "match": true
+        }
+      ]
+    },
+    {
+      "note": "DECAP #1 (18-input, 9-output, 196-gate circuit)",
+      "schema": "tapebench-xlayer-parity-cert/1",
+      "spec": "TAP-02",
+      "network": "X Layer Mainnet",
+      "chainId": 196,
+      "blockNumber": 77795266,
+      "circuitBeacon": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "circuitImplementation": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "cpuAddress": "0x4fef0bf92732fb3b8ecd87b6beb786a8e9bd3155",
+      "cpuName": "DECAP",
+      "circuitId": "1",
+      "netlistSha256": "0x0886cd5792706ec0df536463e5a28055f5a9ecd20d20f91d0e7194ee686875db",
+      "roundTripExact": true,
+      "metadataMatch": {
+        "nStateMatches": true,
+        "gateCountMatches": true
+      },
+      "analysis": {
+        "nIn": 18,
+        "nOut": 9,
+        "nState": 0,
+        "nGates": 196,
+        "nSignals": 216,
+        "topNands": 196,
+        "topLatches": 0,
+        "topRefs": 0,
+        "transistorBurn": 196,
+        "netlistBytes": 1372,
+        "sstore2Chunks": 1,
+        "combinationalDepth": 25,
+        "isSequential": false,
+        "refDependencies": [],
+        "gasEstimate": {
+          "estEvalGas": 478132,
+          "estTapeoutGas": 382260,
+          "fitsSingleTx": true,
+          "blockUtilizationPct": 1.59
+        }
+      },
+      "vectorsTested": 8,
+      "stepMatches": 8,
+      "evalTested": 4,
+      "evalMatches": 4,
+      "latchEvalRevertVerified": null,
+      "passed": true,
+      "certifiedAt": "2026-12-06T13:38:05.251Z",
+      "certificateDigest": "0xa868e61383c316b234449fdc6d5846bd1252a4c6318720c1a0e5e7f3760010aa",
+      "stepResults": [
+        {
+          "vectorIndex": 0,
+          "stateHex": "0x",
+          "inputHex": "0x000000",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x0000",
+          "chainOutputsHex": "0x0000",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "stateHex": "0x",
+          "inputHex": "0xffff03",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x0000",
+          "chainOutputsHex": "0x0000",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "stateHex": "0x",
+          "inputHex": "0xaaaa02",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0xaa00",
+          "chainOutputsHex": "0xaa00",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "stateHex": "0x",
+          "inputHex": "0x927701",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x1b01",
+          "chainOutputsHex": "0x1b01",
+          "match": true
+        },
+        {
+          "vectorIndex": 4,
+          "stateHex": "0x",
+          "inputHex": "0x479201",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0xb500",
+          "chainOutputsHex": "0xb500",
+          "match": true
+        },
+        {
+          "vectorIndex": 5,
+          "stateHex": "0x",
+          "inputHex": "0x1c3002",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x1000",
+          "chainOutputsHex": "0x1000",
+          "match": true
+        },
+        {
+          "vectorIndex": 6,
+          "stateHex": "0x",
+          "inputHex": "0x4b6701",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0xe400",
+          "chainOutputsHex": "0xe400",
+          "match": true
+        },
+        {
+          "vectorIndex": 7,
+          "stateHex": "0x",
+          "inputHex": "0x060103",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x0700",
+          "chainOutputsHex": "0x0700",
+          "match": true
+        }
+      ],
+      "evalResults": [
+        {
+          "vectorIndex": 0,
+          "inputHex": "0x000000",
+          "localEvalHex": "0x0000",
+          "chainEvalHex": "0x0000",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "inputHex": "0xffff03",
+          "localEvalHex": "0x0000",
+          "chainEvalHex": "0x0000",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "inputHex": "0xaaaa02",
+          "localEvalHex": "0xaa00",
+          "chainEvalHex": "0xaa00",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "inputHex": "0x927701",
+          "localEvalHex": "0x1b01",
+          "chainEvalHex": "0x1b01",
+          "match": true
+        }
+      ]
+    },
+    {
+      "note": "DECAP #6 (66-input, 9-output, 498-gate circuit)",
+      "schema": "tapebench-xlayer-parity-cert/1",
+      "spec": "TAP-02",
+      "network": "X Layer Mainnet",
+      "chainId": 196,
+      "blockNumber": 77795269,
+      "circuitBeacon": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "circuitImplementation": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "cpuAddress": "0x4fef0bf92732fb3b8ecd87b6beb786a8e9bd3155",
+      "cpuName": "DECAP",
+      "circuitId": "6",
+      "netlistSha256": "0x23f52af4d699adbb02d276ea7f10c7f201147c9837c199a0cbd9996fe839f016",
+      "roundTripExact": true,
+      "metadataMatch": {
+        "nStateMatches": true,
+        "gateCountMatches": true
+      },
+      "analysis": {
+        "nIn": 66,
+        "nOut": 9,
+        "nState": 0,
+        "nGates": 498,
+        "nSignals": 566,
+        "topNands": 498,
+        "topLatches": 0,
+        "topRefs": 0,
+        "transistorBurn": 498,
+        "netlistBytes": 3486,
+        "sstore2Chunks": 1,
+        "combinationalDepth": 32,
+        "isSequential": false,
+        "refDependencies": [],
+        "gasEstimate": {
+          "estEvalGas": 1177866,
+          "estTapeoutGas": 815630,
+          "fitsSingleTx": true,
+          "blockUtilizationPct": 3.93
+        }
+      },
+      "vectorsTested": 8,
+      "stepMatches": 8,
+      "evalTested": 4,
+      "evalMatches": 4,
+      "latchEvalRevertVerified": null,
+      "passed": true,
+      "certifiedAt": "2026-12-06T13:38:08.142Z",
+      "certificateDigest": "0x0e88013a39174e901a91ed6c07343c231fe3ff496853206154e0457e63991a7d",
+      "stepResults": [
+        {
+          "vectorIndex": 0,
+          "stateHex": "0x",
+          "inputHex": "0x000000000000000000",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0xa100",
+          "chainOutputsHex": "0xa100",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "stateHex": "0x",
+          "inputHex": "0xffffffffffffffff03",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x4100",
+          "chainOutputsHex": "0x4100",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "stateHex": "0x",
+          "inputHex": "0xaaaaaaaaaaaaaaaa02",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x2800",
+          "chainOutputsHex": "0x2800",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "stateHex": "0x",
+          "inputHex": "0x01c3f50394084abe00",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x7e01",
+          "chainOutputsHex": "0x7e01",
+          "match": true
+        },
+        {
+          "vectorIndex": 4,
+          "stateHex": "0x",
+          "inputHex": "0x0544736ed4e2c61b03",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x2300",
+          "chainOutputsHex": "0x2300",
+          "match": true
+        },
+        {
+          "vectorIndex": 5,
+          "stateHex": "0x",
+          "inputHex": "0xe56cc92ce1f2e06a03",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0xe101",
+          "chainOutputsHex": "0xe101",
+          "match": true
+        },
+        {
+          "vectorIndex": 6,
+          "stateHex": "0x",
+          "inputHex": "0x792e9ab03957937300",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0xa800",
+          "chainOutputsHex": "0xa800",
+          "match": true
+        },
+        {
+          "vectorIndex": 7,
+          "stateHex": "0x",
+          "inputHex": "0xa7a25c45affab0ed03",
+          "localNewStateHex": "0x",
+          "chainNewStateHex": "0x",
+          "localOutputsHex": "0x6900",
+          "chainOutputsHex": "0x6900",
+          "match": true
+        }
+      ],
+      "evalResults": [
+        {
+          "vectorIndex": 0,
+          "inputHex": "0x000000000000000000",
+          "localEvalHex": "0xa100",
+          "chainEvalHex": "0xa100",
+          "match": true
+        },
+        {
+          "vectorIndex": 1,
+          "inputHex": "0xffffffffffffffff03",
+          "localEvalHex": "0x4100",
+          "chainEvalHex": "0x4100",
+          "match": true
+        },
+        {
+          "vectorIndex": 2,
+          "inputHex": "0xaaaaaaaaaaaaaaaa02",
+          "localEvalHex": "0x2800",
+          "chainEvalHex": "0x2800",
+          "match": true
+        },
+        {
+          "vectorIndex": 3,
+          "inputHex": "0x01c3f50394084abe00",
+          "localEvalHex": "0x7e01",
+          "chainEvalHex": "0x7e01",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "dewebSample": {
+    "network": "X Layer Mainnet",
+    "chainId": 196,
+    "input": "1.2.2.tape",
+    "canonicalName": "1.2.2.tape",
+    "container": "0xfe3218367d05c32654cf9b60c82c39c2bef448f2",
+    "isOpened": true,
+    "cpuIndex": 2,
+    "cpuAddress": "0xe0ef4fffd869cbd24b2f83e6d2d83109937e05ff",
+    "cpuName": "Xehemoth",
+    "circuitId": "1",
+    "siteRegistry": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+    "registryImpl": "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f",
+    "registrySealVerified": true,
+    "domainBinding": "0x68809fd2fb343aa57d0aeb7f33defe477c9666f9",
+    "isContainerLive": true,
+    "paidUntil": 1823153620,
+    "paidUntilIso": "2027-10-10T07:33:40.000Z",
+    "fallbackPath": "index.html",
+    "pathCount": 2,
+    "totalBytes": 37734,
+    "allHashesVerified": true,
+    "site100PctPure": true,
+    "files": [
+      {
+        "path": "index.html",
+        "size": 37514,
+        "contentType": "text/html; charset=utf-8",
+        "onChainSha256": "0x945cdb28ed21348169616d8514ccbb059eada4741c1b3a296cc1dba23f78b2d2",
+        "computedSha256": "0x945cdb28ed21348169616d8514ccbb059eada4741c1b3a296cc1dba23f78b2d2",
+        "sha256Verified": true,
+        "updatedAt": 1792051413,
+        "updatedAtIso": "2026-10-15T08:03:33.000Z",
+        "chunks": 2,
+        "isText": true,
+        "externalLinks": [],
+        "is100PctOnChainPure": true,
+        "preview": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover\">\n<meta name=\"theme-color\" content=\"#05071a\">\n<meta name=\"description\" content=\"星空守卫 · 太空塔防射击：按住屏幕瞄准自动连发，守住只有 5 格血的城市。散射、速射、修复、全屏清除四种道具，每 5 波母舰来袭，连击最高 5 倍得分，积分解锁冰霜、熔岩、虚空皮肤，每日首局 +50 积分。手机电脑打开即玩。\">\n<title>星空守卫 · 太空"
+      },
+      {
+        "path": ".well-known/taperelay.json",
+        "size": 220,
+        "contentType": "application/json",
+        "onChainSha256": "0x8f4693d38e46c6fe8be849c8dde9d9c125bf7be268b667dbfd3dbdfb9747a9d0",
+        "computedSha256": "0x8f4693d38e46c6fe8be849c8dde9d9c125bf7be268b667dbfd3dbdfb9747a9d0",
+        "sha256Verified": true,
+        "updatedAt": 1794989625,
+        "updatedAtIso": "2026-11-18T08:13:45.000Z",
+        "chunks": 1,
+        "isText": true,
+        "externalLinks": [],
+        "is100PctOnChainPure": true,
+        "preview": "{\"version\":1,\"account\":\"1.2.2.tape\",\"servers\":[{\"url\":\"https://relay2.taperelay.com:4246\",\"fallback\":\"https://relay2.taperelay.com\"},{\"url\":\"https://relay5.taperelay.com:4246\",\"fallback\":\"https://relay5.taperelay.com\"}]}"
+      }
+    ]
+  }
+}
